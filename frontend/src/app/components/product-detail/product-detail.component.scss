@@ -1,0 +1,532 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500&display=swap');
+
+.product-detail-container {
+  padding: 15px;
+  background: linear-gradient(135deg, #FEFAF6 0%, #FAF3EB 100%);
+  min-height: auto;
+  font-family: 'Inter', sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  transform: scale(0.9);
+  transform-origin: top center;
+}
+
+/* Navigation */
+.artisan-navigation {
+  margin-bottom: 15px;
+}
+
+.btn-artisan-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid #C49D83;
+  color: #80586D;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-artisan-back:hover {
+  background: #C49D83;
+  color: white;
+}
+
+.back-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Contenu principal - TAILLE RÉDUITE */
+.artisan-product-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .artisan-product-content {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+/* Image réduite */
+.artisan-image-frame {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(159, 85, 64, 0.1);
+  border: 1px solid #C49D83;
+  padding: 8px;
+  background: white;
+  height: fit-content;
+}
+
+.frame-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #9F5540;
+}
+
+.frame-corner.top-left {
+  top: 4px;
+  left: 4px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.frame-corner.top-right {
+  top: 4px;
+  right: 4px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.artisan-product-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Informations réduites */
+.artisan-product-info {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(159, 85, 64, 0.1);
+  border: 1px solid rgba(196, 157, 131, 0.2);
+  height: fit-content;
+}
+
+.artisan-header {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #F0E6DC;
+}
+
+.creation-badges {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.artisan-category {
+  background: #9F5540;
+  color: white;
+}
+
+.artisan-stock {
+  background: #F8F4F0;
+  color: #80586D;
+}
+
+.artisan-stock.low {
+  background: #FF9800;
+  color: white;
+}
+
+.artisan-product-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: #80586D;
+  margin: 8px 0;
+  line-height: 1.2;
+}
+
+.artisan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.price-currency {
+  font-size: 0.85rem;
+  color: #9F5540;
+  font-weight: 600;
+}
+
+.price-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: #80586D;
+  font-weight: 700;
+}
+
+.price-decimal {
+  font-size: 0.85rem;
+  color: #9E8277;
+}
+
+/* Description réduite */
+.artisan-description {
+  margin: 15px 0;
+  padding: 12px;
+  background: #F8F4F0;
+  border-radius: 8px;
+}
+
+.artisan-description h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: #80586D;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.description-icon {
+  width: 16px;
+  height: 16px;
+  color: #9F5540;
+}
+
+.artisan-description p {
+  color: #5a5a5a;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Détails réduits */
+.artisan-details {
+  display: flex;
+  gap: 15px;
+  margin: 12px 0;
+  padding: 12px;
+  background: #F8F4F0;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #5a5a5a;
+}
+
+.detail-item svg {
+  width: 14px;
+  height: 14px;
+  color: #9F5540;
+}
+
+.detail-item strong {
+  color: #80586D;
+}
+
+.detail-item strong.low {
+  color: #FF9800;
+}
+
+/* Section panier réduite */
+.artisan-cart-section {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #F0E6DC;
+}
+
+.artisan-quantity {
+  margin-bottom: 12px;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 8px;
+}
+
+.btn-qty {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #C49D83;
+  background: white;
+  color: #80586D;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-qty:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-qty:not(:disabled):hover {
+  background: #C49D83;
+  color: white;
+}
+
+.quantity-display {
+  width: 45px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #80586D;
+  border-top: 1px solid #C49D83;
+  border-bottom: 1px solid #C49D83;
+}
+
+.stock-info {
+  text-align: center;
+}
+
+.stock-bar {
+  height: 4px;
+  background: #F0E6DC;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.stock-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #45a049);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+.stock-info small {
+  color: #9E8277;
+  font-size: 0.7rem;
+}
+
+/* Bouton ajout réduit */
+.btn-artisan-add {
+  width: 100%;
+  background: linear-gradient(135deg, #9F5540, #80586D);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+.btn-artisan-add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-artisan-add:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(159, 85, 64, 0.2);
+}
+
+.cart-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.spinner-small {
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Rupture de stock réduite */
+.out-of-stock {
+  text-align: center;
+  padding: 15px;
+  background: #FFF3CD;
+  border-radius: 8px;
+  border: 1px dashed #FF9800;
+}
+
+.out-of-stock svg {
+  width: 32px;
+  height: 32px;
+  color: #FF9800;
+  margin-bottom: 8px;
+}
+
+.out-of-stock p {
+  color: #80586D;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.btn-notify {
+  background: #FF9800;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-notify:hover {
+  background: #F57C00;
+}
+
+/* Connexion requise réduite */
+.login-required {
+  text-align: center;
+  padding: 15px;
+  background: #D1ECF1;
+  border-radius: 8px;
+  border: 1px solid #17A2B8;
+}
+
+.login-required svg {
+  width: 32px;
+  height: 32px;
+  color: #17A2B8;
+  margin-bottom: 8px;
+}
+
+.login-required p {
+  color: #80586D;
+  margin-bottom: 12px;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.btn-login, .btn-register {
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-login {
+  background: #17A2B8;
+  color: white;
+  border: none;
+}
+
+.btn-register {
+  background: white;
+  color: #17A2B8;
+  border: 1px solid #17A2B8;
+}
+
+.btn-login:hover {
+  background: #138496;
+}
+
+.btn-register:hover {
+  background: #17A2B8;
+  color: white;
+}
+
+/* Chargement réduit */
+.loading {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #C49D83;
+  border-top-color: #9F5540;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 15px;
+}
+
+.loading p {
+  color: #80586D;
+  font-size: 0.9rem;
+}
+
+/* Responsive ajusté */
+@media (max-width: 768px) {
+  .product-detail-container {
+    padding: 10px;
+    transform: scale(1);
+  }
+  
+  .artisan-product-info {
+    padding: 15px;
+  }
+  
+  .artisan-product-title {
+    font-size: 1.2rem;
+  }
+  
+  .price-amount {
+    font-size: 1.4rem;
+  }
+  
+  .artisan-details {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .artisan-product-title {
+    font-size: 1.1rem;
+  }
+  
+  .auth-buttons {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .btn-login, .btn-register {
+    width: 100%;
+  }
+  
+  .artisan-product-image {
+    height: 220px;
+  }
+}
+
+/* Option de zoom réduit pour grands écrans */
+@media (min-width: 1300px) {
+  .product-detail-container {
+    transform: scale(0.85);
+    max-width: 900px;
+  }
+}

@@ -1,0 +1,145 @@
+<div class="product-detail-container">
+  @if (product) {
+    <div class="artisan-product-detail">
+      <!-- Navigation retour -->
+      <div class="artisan-navigation">
+        <button class="btn-artisan-back" (click)="goBack()">
+          <svg class="back-icon" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+          </svg>
+          Retour
+        </button>
+      </div>
+
+      <div class="artisan-product-content">
+        <!-- Image avec cadre artisanal -->
+        <div class="artisan-image-frame">
+          <div class="frame-decoration">
+            <div class="frame-corner top-left"></div>
+            <div class="frame-corner top-right"></div>
+          </div>
+          <img [src]="product.imageUrl || 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'" 
+               [alt]="product.name" 
+               class="artisan-product-image">
+        </div>
+        
+        <!-- Informations artisanales -->
+        <div class="artisan-product-info">
+          <div class="artisan-header">
+            <div class="creation-badges">
+              <span class="badge artisan-category">{{ product.category }}</span>
+              <span class="badge artisan-stock" [class.low]="product.stock <= 5">
+                {{ product.stock <= 5 ? 'Stock limité' : 'En stock' }}
+              </span>
+            </div>
+            
+            <h1 class="artisan-product-title">{{ product.name }}</h1>
+            
+            <div class="artisan-price">
+              <span class="price-currency">DH</span>
+              <span class="price-amount">{{ product.price }}</span>
+              <span class="price-decimal">,00</span>
+            </div>
+          </div>
+          
+          <!-- Description -->
+          <div class="artisan-description">
+            <h3><svg class="description-icon" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M4,5H20V7H4V5M4,9H20V11H4V9M4,13H20V15H4V13M4,17H14V19H4V17Z"/>
+            </svg> Description</h3>
+            <p>{{ product.description }}</p>
+          </div>
+          
+          <!-- Détails -->
+          <div class="artisan-details">
+            <div class="detail-item">
+              <svg viewBox="0 0 24 24">
+                <path fill="currentColor" d="M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19M8,9H16V19H8V9M15.5,4L14.5,3H9.5L8.5,4H5V6H19V4H15.5Z"/>
+              </svg>
+              <span>Stock: <strong [class.low]="product.stock <= 5">{{ product.stock }}</strong></span>
+            </div>
+            
+            <div class="detail-item">
+              <svg viewBox="0 0 24 24">
+                <path fill="currentColor" d="M19,19H5V8H19M16,1V3H8V1H6V3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3H18V1M17,12H12V17H17V12Z"/>
+              </svg>
+              <span>Ajouté le {{ product.createdAt | date:'dd/MM/yy' }}</span>
+            </div>
+          </div>
+          
+          <!-- Section d'ajout au panier -->
+          <div class="artisan-cart-section">
+            @if (isAuthenticated) {
+              @if (product.stock > 0) {
+                <div class="artisan-quantity">
+                  <div class="quantity-controls">
+                    <button class="btn-qty minus" 
+                            (click)="decreaseQuantity()"
+                            [disabled]="quantity <= 1">−</button>
+                    
+                    <div class="quantity-display">{{ quantity }}</div>
+                    
+                    <button class="btn-qty plus" 
+                            (click)="increaseQuantity()"
+                            [disabled]="quantity >= product.stock">+</button>
+                  </div>
+                  
+                  <div class="stock-info">
+                    <div class="stock-bar">
+                      <div class="stock-fill" [style.width.%]="(product.stock / maxStock) * 100"></div>
+                    </div>
+                    <small>{{ product.stock }} restantes</small>
+                  </div>
+                </div>
+                
+                <button class="btn-artisan-add" 
+                        (click)="addToCart()" 
+                        [disabled]="addingToCart">
+                  @if (addingToCart) {
+                    <div class="spinner-small"></div>
+                    Ajout...
+                  } @else {
+                    <svg class="cart-icon" viewBox="0 0 24 24">
+                      <path fill="currentColor" d="M17,18C15.89,18 15,18.89 15,20C15,21.1 15.89,22 17,22C18.1,22 19,21.1 19,20C19,18.89 18.1,18 17,18M1,2H4.27L5.21,4H20A1,1 0 0,1 21,5C21,5.17 20.95,5.34 20.88,5.5L17.3,11.97C16.96,12.58 16.3,13 15.55,13H8.1L7.2,14.63L7.17,14.75A0.25,0.25 0 0,0 7.42,15H19V17H7C5.89,17 5,16.1 5,15C5,14.65 5.09,14.32 5.24,14.04L6.6,11.59L3,4H1V2M7,18C5.89,18 5,18.89 5,20C5,21.1 5.89,22 7,22C8.1,22 9,21.1 9,20C9,18.89 8.1,18 7,18M16,11L18.78,6H6.14L8.5,11H16Z"/>
+                    </svg>
+                    Ajouter ({{ product.price * quantity }} DH)
+                  }
+                </button>
+              } @else {
+                <div class="out-of-stock">
+                  <svg viewBox="0 0 24 24">
+                    <path fill="currentColor" d="M12,2C17.53,2 22,6.47 22,12C22,17.53 17.53,22 12,22C6.47,22 2,17.53 2,12C2,6.47 6.47,2 12,2M15.59,7L12,10.59L8.41,7L7,8.41L10.59,12L7,15.59L8.41,17L12,13.41L15.59,17L17,15.59L13.41,12L17,8.41L15.59,7Z"/>
+                  </svg>
+                  <p>Rupture de stock</p>
+                  <button class="btn-notify" (click)="notifyWhenAvailable()">
+                    Me prévenir
+                  </button>
+                </div>
+              }
+            } @else {
+              <div class="login-required">
+                <svg viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/>
+                </svg>
+                <p>Connectez-vous pour acheter</p>
+                <div class="auth-buttons">
+                  <button class="btn-login" (click)="router.navigate(['/login'])">
+                    Connexion
+                  </button>
+                  <button class="btn-register" (click)="router.navigate(['/register'])">
+                    Inscription
+                  </button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Chargement...</p>
+    </div>
+  }
+</div>
