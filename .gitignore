@@ -1,0 +1,27 @@
+# Dependencies
+frontend/node_modules/
+
+# Angular generated files
+frontend/.angular/
+frontend/dist/
+frontend/coverage/
+
+# Maven and compiled Java output
+backend/target/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+backend/src/main/resources/application.properties
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE and operating system files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
